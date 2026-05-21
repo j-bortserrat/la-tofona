@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>La Tófona — Arroz y Brasa · Restaurante en València</title>
+<meta name="description" content="La Tófona, restaurante de arroz y brasa en el Eixample de València. Arroces, brasas y producto de mercado. Reservas en el 960 03 28 31." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Marcellus&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --carbon: #15100c;
+    --carbon-profundo: #0e0907;
+    --carbon-medio: #281e16;
+    --tierra: #3a2c20;
+    --crema: #f1e6d1;
+    --crema-suave: #e6d7bd;
+    --ambar: #c79653;
+    --ambar-claro: #d9ad70;
+    --brasa: #8c3a1e;
+    --texto: #f1e6d1;
+    --texto-tenue: rgba(241, 230, 209, 0.72);
+    --negro: #0a0604;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--carbon-profundo);
+    color: var(--texto);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ambar); color: var(--carbon-profundo); }
+
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: var(--carbon-profundo); }
+  ::-webkit-scrollbar-thumb { background: var(--tierra); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ambar); }
+
+  h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; font-weight: 500; line-height: 1.15; }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    padding: 1.4rem 3rem;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all .4s ease;
+    background: transparent;
+  }
+  nav.scrolled {
+    background: rgba(14, 9, 7, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 0.9rem 3rem;
+    box-shadow: 0 2px 30px rgba(0,0,0,.45);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+  }
+  .logo-img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    flex-shrink: 0;
+    transition: opacity .3s ease;
+  }
+  .logo-text {
+    font-family: 'Marcellus', serif;
+    font-size: 1.6rem;
+    color: var(--crema);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .logo-text span {
+    color: var(--ambar);
+    font-size: 0.62rem;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--crema);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+    position: relative;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--ambar); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0;
+    width: 0; height: 1px;
+    background: var(--ambar);
+    transition: width .3s;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .burger span { width: 26px; height: 2px; background: var(--crema); transition: .3s; }
+
+  /* Language switch */
+  .lang-switch {
+    background: transparent;
+    border: 1px solid rgba(241, 230, 209, 0.3);
+    color: var(--crema);
+    padding: 0.45rem 0.85rem;
+    border-radius: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: 1.5rem;
+    transition: all .3s ease;
+  }
+  .lang-switch:hover { border-color: var(--ambar); }
+  .lang-opt {
+    color: var(--texto-tenue);
+    transition: color .3s;
+    font-weight: 500;
+  }
+  .lang-opt.active { color: var(--ambar); }
+  .lang-sep { color: rgba(241, 230, 209, 0.3); }
+
+  /* Status indicator (abierto/cerrado) */
+  .status-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 1.3rem;
+    background: rgba(40, 30, 22, 0.55);
+    border: 1px solid rgba(241, 230, 209, 0.15);
+    border-radius: 50px;
+    margin: 2rem auto 0;
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    font-weight: 500;
+    color: var(--crema);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    animation: fadeUp 1.2s 1.6s forwards;
+  }
+  .status-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #888;
+    position: relative;
+  }
+  .status-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.5;
+    animation: pulseStatus 2s ease-out infinite;
+  }
+  .status-open .status-dot { background: #4ade80; box-shadow: 0 0 12px rgba(74, 222, 128, 0.6); }
+  .status-closed .status-dot { background: #f87171; box-shadow: 0 0 12px rgba(248, 113, 113, 0.5); }
+  @keyframes pulseStatus {
+    0% { transform: scale(1); opacity: 0.5; }
+    100% { transform: scale(2.2); opacity: 0; }
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(199, 150, 83, .22), transparent 60%),
+      radial-gradient(ellipse at 70% 80%, rgba(140, 58, 30, .18), transparent 60%),
+      linear-gradient(135deg, var(--carbon-profundo) 0%, var(--carbon) 100%);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(241, 230, 209, .02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(241, 230, 209, .02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+  }
+  .ember {
+    position: absolute;
+    font-size: 7rem;
+    color: var(--ambar);
+    opacity: 0.13;
+    pointer-events: none;
+    transition: transform .1s linear;
+  }
+  .ember-1 { top: 12%; left: 5%; transform: rotate(-12deg); }
+  .ember-2 { bottom: 8%; right: 6%; transform: rotate(22deg); font-size: 9rem; }
+  .ember-3 { top: 60%; left: 12%; transform: rotate(80deg); font-size: 5.5rem; }
+
+  .hero-content {
+    text-align: center;
+    z-index: 2;
+    padding: 0 1.5rem;
+    max-width: 900px;
+  }
+  .hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    color: var(--ambar);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s .3s forwards;
+  }
+  .hero h1 {
+    font-family: 'Marcellus', serif;
+    font-size: clamp(3.5rem, 11vw, 8rem);
+    color: var(--crema);
+    font-weight: 400;
+    letter-spacing: 10px;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1.2s .5s forwards;
+  }
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+    font-style: italic;
+    color: var(--crema-suave);
+    margin-top: 1rem;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1.2s .8s forwards;
+  }
+  .hero-sub .sep { color: var(--ambar); margin: 0 0.5rem; }
+  .hero-tagline {
+    font-size: 1.05rem;
+    color: var(--texto-tenue);
+    margin: 2.5rem auto 0;
+    max-width: 560px;
+    opacity: 0;
+    animation: fadeUp 1.2s 1.1s forwards;
+  }
+  .hero-buttons {
+    margin-top: 2.8rem;
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 1.2s 1.4s forwards;
+  }
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 0.82rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all .4s ease;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+  .btn-primary {
+    background: var(--ambar);
+    color: var(--carbon-profundo);
+    border: 1px solid var(--ambar);
+  }
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--ambar);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(199, 150, 83, .25);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--crema);
+    border: 1px solid rgba(241, 230, 209, .35);
+  }
+  .btn-ghost:hover {
+    border-color: var(--ambar);
+    color: var(--ambar);
+    transform: translateY(-3px);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--texto-tenue);
+    font-size: 0.7rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    animation: bounce 2.5s infinite;
+  }
+  .scroll-hint::after { content: '↓'; display: block; margin-top: 8px; font-size: 1.2rem; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px);} to{opacity:1;transform:translateY(0);} }
+
+  /* ============ SECCIONES GENERAL ============ */
+  section { padding: 8rem 2rem; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+  .section-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--ambar);
+    margin-bottom: 1rem;
+    display: block;
+  }
+  .section-title h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--crema);
+  }
+  .section-title h2 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ambar);
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: var(--ambar);
+    margin: 1.5rem auto;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--ambar);
+    border-radius: 50%;
+    margin: -2px 10px;
+  }
+
+  /* ============ DESCRIPCIÓN ============ */
+  .descripcion {
+    background: var(--carbon);
+  }
+  .stats-row {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(241, 230, 209, .12);
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    color: var(--ambar);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--texto-tenue);
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 600px) {
+    .stats-row { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-top: 1.5rem; padding-top: 1.5rem; }
+    .stat-num { font-size: 1.7rem; }
+    .stat-label { font-size: 0.6rem; letter-spacing: 1.5px; }
+  }
+  .desc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .desc-text p {
+    color: var(--texto-tenue);
+    margin-bottom: 1.3rem;
+    font-size: 1.05rem;
+  }
+  .desc-text p:first-of-type::first-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: var(--ambar);
+    float: left;
+    line-height: 1;
+    margin-right: 8px;
+    margin-top: 4px;
+  }
+  .desc-image {
+    position: relative;
+    height: 500px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: url('https://cdn.thefork.com/tf-lab/image/upload/w_1200,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/3b068da7-94a8-446f-bb5a-d3b5df55c9d9.jpg') center/cover;
+    box-shadow: 0 20px 60px rgba(0,0,0,.45);
+  }
+
+  /* ============ UBICACIÓN Y HORARIOS ============ */
+  .ubicacion {
+    background: var(--carbon-profundo);
+  }
+  .ubi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+  .info-card {
+    background: rgba(58, 44, 32, .25);
+    border: 1px solid rgba(241, 230, 209, .08);
+    padding: 3rem;
+    border-radius: 4px;
+    transition: all .4s ease;
+  }
+  .info-card:hover {
+    border-color: var(--ambar);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,.4);
+  }
+  .info-card h3 {
+    font-size: 2rem;
+    color: var(--crema);
+    margin-bottom: 1.5rem;
+  }
+  .info-card h3 .icon {
+    color: var(--ambar);
+    margin-right: 0.6rem;
+  }
+  .info-card p, .info-card a {
+    color: var(--texto-tenue);
+    text-decoration: none;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    display: block;
+    transition: color .3s;
+  }
+  .info-card a:hover { color: var(--ambar); }
+  .horario-lista {
+    list-style: none;
+    margin-top: 1rem;
+  }
+  .horario-lista li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(241, 230, 209, .08);
+    font-size: 0.95rem;
+  }
+  .horario-lista li:last-child { border-bottom: none; }
+  .dia { color: var(--crema); font-weight: 500; text-transform: capitalize; }
+  .hora { color: var(--texto-tenue); font-size: 0.9rem; text-align: right; }
+  .cerrado { color: #c87a7a; font-style: italic; }
+  .hoy { background: rgba(199, 150, 83, .08); padding: 0.75rem 1rem; margin: 0 -1rem; border-radius: 4px; }
+  .hoy .dia::before { content: '● '; color: var(--ambar); }
+  .br-mov { display: none; }
+
+  .mapa-wrap {
+    margin-top: 4rem;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(241, 230, 209, .08);
+    box-shadow: 0 15px 50px rgba(0,0,0,.4);
+  }
+  .mapa-wrap iframe {
+    width: 100%;
+    height: 380px;
+    border: none;
+    filter: grayscale(0.3) brightness(0.85);
+  }
+
+  /* ============ GALERÍA ============ */
+  .galeria {
+    background: var(--carbon);
+  }
+  .gal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 250px;
+    gap: 1rem;
+  }
+  .gal-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform .5s ease;
+  }
+  .gal-item:hover { transform: scale(1.02); }
+  .gal-item::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    padding: 1.5rem;
+    color: var(--crema);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-style: italic;
+    background: linear-gradient(transparent, rgba(10, 6, 4, .9));
+    transform: translateY(20px);
+    opacity: 0;
+    transition: all .4s ease;
+  }
+  .gal-item:hover::after { transform: translateY(0); opacity: 1; }
+  .gal-item.tall { grid-row: span 2; }
+  .gal-1 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_900,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/3b068da7-94a8-446f-bb5a-d3b5df55c9d9.jpg') center/cover; }
+  .gal-2 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_700,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/1d26037b-1623-4bd4-990b-7ca8e0f2e5fb.jpg') center/cover; }
+  .gal-3 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_700,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/b23005cb-bc9d-4ad9-94f7-c046fac3c364.jpg') center/cover; }
+  .gal-4 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_700,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/b65cd954-ea48-48eb-b573-535afd2be9e7.jpg') center/cover; }
+  .gal-5 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_900,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/cb1a8145-16b2-4b3f-a91f-dc4196c9b48a.jpg') center/cover; }
+  .gal-6 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_700,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/c162f1bb-3534-455c-84cd-b32c44c05588.jpg') center/cover; }
+  .gal-7 { background: url('https://cdn.thefork.com/tf-lab/image/upload/w_900,h_700,c_fill,q_auto,f_auto/restaurant/72287b06-4e41-4fdc-bd15-f324effa425c/8941663d-a1a3-4b67-845a-76571c40a2bb.jpg') center/cover; }
+
+  /* ============ CARTA ============ */
+  .carta {
+    background: var(--carbon-profundo);
+    position: relative;
+  }
+  .carta::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(199, 150, 83, .06), transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(140, 58, 30, .07), transparent 50%);
+    pointer-events: none;
+  }
+  .carta .container { position: relative; z-index: 1; }
+
+  .carta-cat {
+    margin-bottom: 4.5rem;
+  }
+  .cat-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .cat-header h3 {
+    font-size: 2.3rem;
+    color: var(--crema);
+    margin-bottom: 0.5rem;
+  }
+  .cat-header h3 span {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ambar);
+  }
+  .cat-header p {
+    color: var(--texto-tenue);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+  }
+  .plato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem 3rem;
+  }
+  .plato {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px dashed rgba(241, 230, 209, .15);
+  }
+  .plato-info { flex: 1; }
+  .plato-nombre {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    color: var(--crema);
+    font-weight: 500;
+  }
+  .plato-desc {
+    font-size: 0.85rem;
+    color: var(--texto-tenue);
+    margin-top: 0.2rem;
+  }
+  .plato-precio {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    color: var(--ambar);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .destacado {
+    position: relative;
+  }
+  .destacado .plato-nombre::after {
+    content: '★';
+    color: var(--ambar);
+    margin-left: 8px;
+    font-size: 0.8rem;
+  }
+  .precio-pendiente {
+    color: var(--texto-tenue);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  .carta-nota {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 1.5rem;
+    background: rgba(58, 44, 32, .2);
+    border: 1px dashed rgba(199, 150, 83, .3);
+    border-radius: 4px;
+    color: var(--texto-tenue);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+  }
+
+  /* ============ CONTACTO ============ */
+  .contacto {
+    background: var(--carbon);
+  }
+  .contacto-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .contacto-text h2 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--crema);
+    margin-bottom: 1.5rem;
+  }
+  .contacto-text h2 em {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--ambar);
+  }
+  .contacto-text p {
+    color: var(--texto-tenue);
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+    max-width: 480px;
+  }
+  .tel-grande {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    color: var(--ambar);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--ambar);
+    transition: all .3s ease;
+  }
+  .tel-grande:hover {
+    color: var(--crema);
+    border-color: var(--crema);
+    transform: translateX(8px);
+  }
+  .tel-label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--texto-tenue);
+    margin-bottom: 0.5rem;
+    font-family: 'Inter', sans-serif;
+  }
+  .reserva-online {
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.9rem 1.8rem;
+    background: var(--ambar);
+    color: var(--carbon-profundo);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: all .3s ease;
+  }
+  .reserva-online:hover {
+    background: transparent;
+    color: var(--ambar);
+    box-shadow: inset 0 0 0 1px var(--ambar);
+    transform: translateY(-3px);
+  }
+
+  .contacto-card {
+    background: rgba(58, 44, 32, .3);
+    border: 1px solid rgba(241, 230, 209, .1);
+    padding: 3rem;
+    border-radius: 4px;
+  }
+  .contacto-card .item {
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(241, 230, 209, .08);
+  }
+  .contacto-card .item:last-child { border-bottom: none; }
+  .contacto-card .item strong {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ambar);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .contacto-card .item a, .contacto-card .item span {
+    color: var(--crema);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color .3s;
+  }
+  .contacto-card .item a:hover { color: var(--ambar); }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--negro);
+    padding: 4rem 2rem 2rem;
+    text-align: center;
+  }
+  footer .logo { margin-bottom: 1.5rem; }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    list-style: none;
+    flex-wrap: wrap;
+  }
+  .footer-links a {
+    color: var(--texto-tenue);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color .3s;
+  }
+  .footer-links a:hover { color: var(--ambar); }
+  .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .social-icons a {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(241, 230, 209, .25);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--crema);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all .3s ease;
+  }
+  .social-icons a:hover {
+    background: var(--ambar);
+    color: var(--carbon-profundo);
+    border-color: var(--ambar);
+    transform: translateY(-3px);
+  }
+  .copy {
+    color: var(--texto-tenue);
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(241, 230, 209, .08);
+  }
+
+  /* ============ REVEAL ANIMATIONS ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { transform: translateX(-40px); }
+  .reveal-left.visible { transform: translateX(0); }
+  .reveal-right { transform: translateX(40px); }
+  .reveal-right.visible { transform: translateX(0); }
+  .reveal-scale { transform: scale(0.95); }
+  .reveal-scale.visible { transform: scale(1); }
+  .stagger > * { transition-delay: calc(var(--i, 0) * 100ms); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .logo { gap: 0.6rem; }
+    .logo-img { width: 40px; height: 40px; }
+    .logo-text { font-size: 1.35rem; letter-spacing: 3px; }
+    .logo-text span { font-size: 0.55rem; letter-spacing: 3.5px; }
+
+    .nav-links {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 80%; max-width: 320px; height: 100vh;
+      background: var(--carbon-profundo);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      gap: 2rem;
+      transition: right .4s ease;
+      box-shadow: -10px 0 40px rgba(0,0,0,.5);
+    }
+    .nav-links.open { right: 0; }
+    .nav-links a { font-size: 1rem; }
+    .burger { display: flex; z-index: 1001; }
+    .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+    section { padding: 5rem 1.5rem; }
+    .section-title { margin-bottom: 3.5rem; }
+    .desc-grid, .ubi-grid, .contacto-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gal-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; gap: 0.7rem; }
+    .plato-grid { grid-template-columns: 1fr; gap: 0.3rem; }
+    .tel-grande { font-size: 2rem; }
+    .desc-image { height: 320px; }
+    .info-card { padding: 2rem 1.5rem; }
+    .info-card h3 { font-size: 1.5rem; }
+    .contacto-card { padding: 2rem 1.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0.7rem 1rem; }
+    nav.scrolled { padding: 0.55rem 1rem; }
+    .logo { gap: 0.5rem; }
+    .logo-img { width: 34px; height: 34px; }
+    .logo-text { font-size: 1.05rem; letter-spacing: 2px; }
+    .logo-text span { display: none; }
+    .lang-switch { padding: 0.35rem 0.7rem; font-size: 0.7rem; margin-left: 0; margin-right: 0.6rem; }
+
+    .hero { min-height: 100vh; min-height: 100svh; padding: 4rem 1rem 2rem; }
+    .hero-eyebrow { font-size: 0.65rem; letter-spacing: 4px; margin-bottom: 0.8rem; }
+    .hero h1 { font-size: clamp(2.6rem, 14vw, 4.5rem); letter-spacing: 5px; }
+    .hero-sub { font-size: 0.85rem; letter-spacing: 4px; margin-top: 0.7rem; }
+    .hero-tagline { font-size: 0.95rem; margin-top: 1.3rem; padding: 0 0.3rem; line-height: 1.55; }
+    .status-indicator { margin-top: 1.3rem; padding: 0.45rem 1rem; font-size: 0.75rem; }
+    .hero-buttons { margin-top: 1.5rem; gap: 0.7rem; flex-direction: column; align-items: center; }
+    .btn { padding: 0.85rem 2rem; font-size: 0.78rem; letter-spacing: 2px; width: 240px; text-align: center; }
+    .ember { font-size: 3.5rem !important; opacity: 0.1; }
+    .ember-2 { font-size: 4.5rem !important; }
+    .ember-3 { font-size: 3rem !important; }
+
+    section { padding: 3.5rem 1.1rem; }
+    .section-title { margin-bottom: 2.5rem; }
+    .section-eyebrow { font-size: 0.68rem; letter-spacing: 3.5px; }
+    .section-title h2 { font-size: 2.1rem; }
+
+    .desc-grid { gap: 1.8rem; }
+    .desc-image { height: 230px; }
+    .desc-text p { font-size: 0.98rem; line-height: 1.6; margin-bottom: 1rem; }
+    .desc-text p:first-of-type::first-letter { font-size: 2.8rem; }
+
+    .ubi-grid { gap: 1.8rem; }
+    .info-card { padding: 1.5rem 1.3rem; }
+    .info-card h3 { font-size: 1.3rem; margin-bottom: 0.9rem; }
+    .info-card p, .info-card a { font-size: 0.92rem; margin-bottom: 0.3rem; }
+    .horario-lista li {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      gap: 0.7rem;
+    }
+    .horario-lista .dia { font-size: 0.92rem; }
+    .horario-lista .hora { text-align: right; font-size: 0.8rem; line-height: 1.25; }
+    .br-mov { display: inline; }
+    .mapa-wrap { margin-top: 2rem; }
+    .mapa-wrap iframe { height: 240px; }
+
+    .gal-grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 150px;
+      gap: 0.5rem;
+    }
+    .gal-item.tall { grid-row: span 2; }
+    .gal-item::after {
+      font-size: 0.92rem;
+      padding: 0.7rem 0.8rem;
+      opacity: 1;
+      transform: translateY(0);
+      background: linear-gradient(transparent 40%, rgba(10, 6, 4, .9));
+    }
+
+    .carta-cat { margin-bottom: 3rem; }
+    .cat-header { margin-bottom: 1.8rem; }
+    .cat-header h3 { font-size: 1.8rem; }
+    .cat-header p { font-size: 0.92rem; }
+    .plato { padding: 0.75rem 0; gap: 0.7rem; }
+    .plato-nombre { font-size: 1.05rem; }
+    .plato-desc { font-size: 0.82rem; line-height: 1.4; margin-top: 0.15rem; }
+    .plato-precio { font-size: 1.1rem; }
+
+    .contacto-grid { gap: 2rem; }
+    .contacto-text p { font-size: 0.98rem; margin-bottom: 1.5rem; line-height: 1.6; }
+    .tel-grande { font-size: 1.9rem; padding: 0.6rem 0; }
+    .tel-label { font-size: 0.68rem; letter-spacing: 2.5px; }
+    .reserva-online { font-size: 0.72rem; padding: 0.75rem 1.4rem; }
+    .contacto-card { padding: 1.6rem 1.3rem; }
+    .contacto-card .item { padding: 0.9rem 0; }
+    .contacto-card .item strong { font-size: 0.65rem; }
+    .contacto-card .item a, .contacto-card .item span { font-size: 0.92rem; }
+
+    footer { padding: 2.3rem 1.1rem 1.3rem; }
+    .footer-links { gap: 1rem; margin: 1.2rem 0; }
+    .footer-links a { font-size: 0.75rem; letter-spacing: 1.3px; }
+    .social-icons a { width: 38px; height: 38px; }
+    .copy { font-size: 0.7rem; padding-top: 1.5rem; }
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 2.4rem; letter-spacing: 4px; }
+    .hero-sub { font-size: 0.78rem; letter-spacing: 3px; }
+    .section-title h2 { font-size: 1.8rem; }
+    .tel-grande { font-size: 1.65rem; }
+    .btn { width: 100%; max-width: 240px; }
+    .gal-grid { grid-auto-rows: 130px; }
+    .horario-lista .hora { font-size: 0.76rem; }
+  }
+
+  @media (hover: none) {
+    .info-card:hover, .gal-item:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo" aria-label="La Tófona — Inicio">
+    <img src="assets/logo-transparent.png" alt="La Tófona" class="logo-img">
+    <span class="logo-text">La Tófona <span>Arroz y Brasa</span></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero" data-i18n="nav.home">Inicio</a></li>
+    <li><a href="#ubicacion" data-i18n="nav.hours">Horarios</a></li>
+    <li><a href="#carta" data-i18n="nav.menu">Carta</a></li>
+    <li><a href="#contacto" data-i18n="nav.book">Reservas</a></li>
+  </ul>
+  <button class="lang-switch" id="langSwitch" aria-label="Cambiar idioma">
+    <span class="lang-opt active" data-lang="es">ES</span>
+    <span class="lang-sep">/</span>
+    <span class="lang-opt" data-lang="en">EN</span>
+  </button>
+  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="ember ember-1">✦</div>
+  <div class="ember ember-2">✦</div>
+  <div class="ember ember-3">✦</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-i18n="hero.eyebrow">Restaurante · L'Eixample · València</p>
+    <h1>La Tófona</h1>
+    <p class="hero-sub" data-i18n-html="hero.sub">Arroz <span class="sep">·</span> y <span class="sep">·</span> Brasa</p>
+    <p class="hero-tagline" data-i18n="hero.tagline">Arroces de autor y brasa de carbón en pleno Eixample valenciano. Producto, fuego y tiempo — eso es todo lo que hace falta.</p>
+    <div class="status-indicator" id="statusIndicator">
+      <span class="status-dot"></span>
+      <span class="status-text" data-i18n-dyn="status">···</span>
+    </div>
+    <div class="hero-buttons">
+      <a href="https://widget.thefork.com/es/72287b06-4e41-4fdc-bd15-f324effa425c?step=date" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero.cta1">Reservar mesa</a>
+      <a href="#carta" class="btn btn-ghost" data-i18n="hero.cta2">Ver la carta</a>
+    </div>
+  </div>
+</section>
+
+<!-- DESCRIPCIÓN -->
+<section class="descripcion" id="descripcion">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="section-eyebrow" data-i18n="about.eyebrow">Sobre nosotros</span>
+      <h2 data-i18n-html="about.title">Donde el <em>arroz</em> se encuentra con la <em>brasa</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="desc-grid">
+      <div class="desc-text reveal reveal-left">
+        <p data-i18n="about.p1">La Tófona nace en el corazón del Eixample con una idea sencilla: arroces trabajados con tiempo y producto a la brasa de carbón. Cocina valenciana honesta, sin atajos, con la mesa preparada para que cada comida sea un acontecimiento.</p>
+        <p data-i18n="about.p2">Nuestra brasa marca el pulso de la cocina: chuletones madurados, pescados frescos y verduras de temporada pasan por el fuego para sacar lo mejor de cada producto. Y junto a ella, el arroz — caldos hechos cada mañana, grano cuidado y un socarrat que se busca con paciencia.</p>
+        <p data-i18n="about.p3">Bienvenido a una mesa donde se come despacio, donde la sobremesa pesa tanto como el plato, y donde al irte ya estás pensando en volver.</p>
+      </div>
+      <div class="desc-image reveal reveal-right" data-parallax></div>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat">
+        <div class="stat-num">9,5<span style="font-size:1.4rem;opacity:.7;">/10</span></div>
+        <div class="stat-label" data-i18n="stats.rating">Valoración media</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">60<span style="font-size:1.4rem;opacity:.7;">€</span></div>
+        <div class="stat-label" data-i18n="stats.avg">Precio medio · persona</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">★</div>
+        <div class="stat-label" data-i18n="stats.private">Salas privadas · grupos</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- UBICACIÓN Y HORARIOS -->
+<section class="ubicacion" id="ubicacion">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="section-eyebrow" data-i18n="hours.eyebrow">Encuéntranos</span>
+      <h2 data-i18n-html="hours.title">Ubicación y <em>horarios</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="ubi-grid">
+      <div class="info-card reveal reveal-left">
+        <h3><span class="icon">◈</span> <span data-i18n="hours.where">Dónde estamos</span></h3>
+        <p>Carrer del Comte d'Altea, 9</p>
+        <p>L'Eixample · 46005 València</p>
+        <p style="margin-top:1.5rem;">
+          <a href="tel:+34960032831"><strong style="color:var(--ambar);">960 03 28 31</strong></a>
+        </p>
+        <p style="margin-top:2rem;"><a href="https://www.google.com/maps/search/?api=1&query=Restaurante+La+T%C3%B3fona+Carrer+del+Comte+d%27Altea+9+Valencia" target="_blank" rel="noopener" style="color: var(--ambar); border-bottom: 1px solid var(--ambar); padding-bottom: 4px;" data-i18n="hours.directions">Cómo llegar →</a></p>
+      </div>
+
+      <div class="info-card reveal reveal-right">
+        <h3><span class="icon">◐</span> <span data-i18n="hours.schedule">Horario</span></h3>
+        <ul class="horario-lista">
+          <li data-dia="1"><span class="dia" data-i18n="day.mon">Lunes</span><span class="hora cerrado" data-i18n="day.closed">Cerrado</span></li>
+          <li data-dia="2"><span class="dia" data-i18n="day.tue">Martes</span><span class="hora">13:30–15:30</span></li>
+          <li data-dia="3"><span class="dia" data-i18n="day.wed">Miércoles</span><span class="hora">13:30–15:30</span></li>
+          <li data-dia="4"><span class="dia" data-i18n="day.thu">Jueves</span><span class="hora">13:30–15:30<br class="br-mov">·20:30–23:00</span></li>
+          <li data-dia="5"><span class="dia" data-i18n="day.fri">Viernes</span><span class="hora">13:30–15:30<br class="br-mov">·20:30–23:00</span></li>
+          <li data-dia="6"><span class="dia" data-i18n="day.sat">Sábado</span><span class="hora">13:30–15:30<br class="br-mov">·20:30–23:00</span></li>
+          <li data-dia="0"><span class="dia" data-i18n="day.sun">Domingo</span><span class="hora cerrado" data-i18n="day.closed">Cerrado</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mapa-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps?q=Carrer+del+Comte+d%27Altea+9,+46005+Valencia&output=embed"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Restaurante La Tófona"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="galeria" id="galeria">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="section-eyebrow" data-i18n="gal.eyebrow">Galería</span>
+      <h2 data-i18n-html="gal.title">La <em>cocina</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="gal-grid stagger reveal">
+      <div class="gal-item gal-1 tall" data-i18n-label="gal.label1" data-label="Arroz de la casa" style="--i:0"></div>
+      <div class="gal-item gal-2" data-i18n-label="gal.label2" data-label="Crema de queso con huevas" style="--i:1"></div>
+      <div class="gal-item gal-3" data-i18n-label="gal.label3" data-label="Marisco a la brasa" style="--i:2"></div>
+      <div class="gal-item gal-4" data-i18n-label="gal.label4" data-label="Zamburiñas con yema trufada" style="--i:3"></div>
+      <div class="gal-item gal-5 tall" data-i18n-label="gal.label5" data-label="Chuletón a la brasa" style="--i:4"></div>
+      <div class="gal-item gal-6" data-i18n-label="gal.label6" data-label="Brasa de la casa" style="--i:5"></div>
+      <div class="gal-item gal-7" data-i18n-label="gal.label7" data-label="Carne madurada" style="--i:6"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTA -->
+<section class="carta" id="carta">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="section-eyebrow" data-i18n="menu.eyebrow">Para disfrutar</span>
+      <h2 data-i18n-html="menu.title">Nuestra <em>carta</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <!-- ENTRANTES -->
+    <div class="carta-cat reveal">
+      <div class="cat-header">
+        <h3 data-i18n-html="cat.start.title">Para <span>empezar</span></h3>
+        <p data-i18n="cat.start.sub">Entrantes para compartir, brasa y mar</p>
+      </div>
+      <div class="plato-grid">
+        <div class="plato destacado" data-dish="zamburinas">
+          <div class="plato-info">
+            <div class="plato-nombre">Zamburiñas con yema trufada y bacon de bellota</div>
+            <div class="plato-desc">4 unidades · uno de los entrantes señalados de la casa</div>
+          </div>
+          <div class="plato-precio">16€</div>
+        </div>
+        <div class="plato destacado" data-dish="calamar-playa">
+          <div class="plato-info">
+            <div class="plato-nombre">Calamar de playa</div>
+            <div class="plato-desc">Entero, a la plancha, con ajo, perejil y aceite de oliva virgen extra</div>
+          </div>
+          <div class="plato-precio">21€</div>
+        </div>
+        <div class="plato destacado" data-dish="cocochas">
+          <div class="plato-info">
+            <div class="plato-nombre">Cocochas de bacalao a la andaluza</div>
+            <div class="plato-desc">Cocochas rebozadas en su punto, ligeras y melosas</div>
+          </div>
+          <div class="plato-precio">16€</div>
+        </div>
+        <div class="plato" data-dish="gambas-huevo">
+          <div class="plato-info">
+            <div class="plato-nombre">Huevos rotos con gambas</div>
+            <div class="plato-desc">Gambas, huevo de corral y aceite de la casa</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="croquetas">
+          <div class="plato-info">
+            <div class="plato-nombre">Croquetas de la casa</div>
+            <div class="plato-desc">Cremosas, recién fritas, con su toque de alioli suave</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="pulpo">
+          <div class="plato-info">
+            <div class="plato-nombre">Pulpo a la brasa</div>
+            <div class="plato-desc">Sobre crema templada de calabaza y aceite de pimentón</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="carpaccio">
+          <div class="plato-info">
+            <div class="plato-nombre">Carpaccio con flores</div>
+            <div class="plato-desc">Finísimas láminas, vinagreta de la casa y flores de temporada</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="tartar-platano">
+          <div class="plato-info">
+            <div class="plato-nombre">Tartar de gamba sobre plátano frito</div>
+            <div class="plato-desc">Crujiente, dulce y yodado en un bocado</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROCES -->
+    <div class="carta-cat reveal">
+      <div class="cat-header">
+        <h3 data-i18n-html="cat.rice.title">Nuestros <span>arroces</span></h3>
+        <p data-i18n="cat.rice.sub">Mínimo 2 personas · elaborados al momento</p>
+      </div>
+      <div class="plato-grid">
+        <div class="plato destacado" data-dish="arroz-marisco">
+          <div class="plato-info">
+            <div class="plato-nombre">Arroz seco de marisco</div>
+            <div class="plato-desc">Gambas, calamar y sepia con caldo intenso de pescado</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="arroz-caldoso">
+          <div class="plato-info">
+            <div class="plato-nombre">Arroz caldoso de marisco</div>
+            <div class="plato-desc">Caldo concentrado, gambas y alioli suave</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato destacado" data-dish="arroz-tofona">
+          <div class="plato-info">
+            <div class="plato-nombre">Arroz de la Tófona</div>
+            <div class="plato-desc">Nuestro arroz de autor, con su toque de trufa</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="arroz-sepia">
+          <div class="plato-info">
+            <div class="plato-nombre">Arroz de sepia y boquerones</div>
+            <div class="plato-desc">Sepia fresca, boquerones y socarrat</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BRASA -->
+    <div class="carta-cat reveal">
+      <div class="cat-header">
+        <h3 data-i18n-html="cat.grill.title">A la <span>brasa</span></h3>
+        <p data-i18n="cat.grill.sub">Carbón, fuego lento y carne madurada</p>
+      </div>
+      <div class="plato-grid">
+        <div class="plato destacado" data-dish="chuleton">
+          <div class="plato-info">
+            <div class="plato-nombre">Chuletón a la brasa</div>
+            <div class="plato-desc">Carne madurada, sal en escamas y patatas fritas caseras</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="entrecot">
+          <div class="plato-info">
+            <div class="plato-nombre">Entrecot con pimientos asados</div>
+            <div class="plato-desc">Punto justo, pimientos rojos y patatas a lo pobre</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POSTRES -->
+    <div class="carta-cat reveal">
+      <div class="cat-header">
+        <h3 data-i18n-html="cat.end.title">Para <span>terminar</span></h3>
+        <p data-i18n="cat.end.sub">Postres caseros</p>
+      </div>
+      <div class="plato-grid">
+        <div class="plato" data-dish="milhojas">
+          <div class="plato-info">
+            <div class="plato-nombre">Milhojas con helado de vainilla</div>
+            <div class="plato-desc">Hojaldre crujiente, crema y helado artesanal</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+        <div class="plato" data-dish="postre-casa">
+          <div class="plato-info">
+            <div class="plato-nombre">Postre del día</div>
+            <div class="plato-desc">Pregúntale a tu camarero por la propuesta de la casa</div>
+          </div>
+          <div class="plato-precio precio-pendiente">Pídelo en sala</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carta-nota reveal" data-i18n="menu.note">Carta orientativa. Los precios y los platos pueden variar según temporada y mercado.</div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="container">
+    <div class="contacto-grid">
+      <div class="contacto-text reveal reveal-left">
+        <span class="section-eyebrow" data-i18n="book.eyebrow">Reservas</span>
+        <h2 data-i18n-html="book.title">Te guardamos <em>la mesa</em></h2>
+        <p data-i18n="book.text">Reserva online en pocos clics o llámanos al restaurante. Para grupos de 9 o más personas, contáctanos directamente por teléfono.</p>
+        <span class="tel-label" data-i18n="book.callNow">Llama ahora</span>
+        <a href="tel:+34960032831" class="tel-grande">960 03 28 31</a>
+        <br>
+        <a href="https://widget.thefork.com/es/72287b06-4e41-4fdc-bd15-f324effa425c?step=date" target="_blank" rel="noopener" class="reserva-online" data-i18n="book.online">Reservar online →</a>
+      </div>
+
+      <div class="contacto-card reveal reveal-right">
+        <div class="item">
+          <strong data-i18n="book.address">Dirección</strong>
+          <span>Carrer del Comte d'Altea, 9<br>L'Eixample · 46005 València</span>
+        </div>
+        <div class="item">
+          <strong data-i18n="book.phone">Teléfono</strong>
+          <a href="tel:+34960032831">960 03 28 31</a>
+        </div>
+        <div class="item">
+          <strong data-i18n="book.reserve">Reservas online</strong>
+          <a href="https://widget.thefork.com/es/72287b06-4e41-4fdc-bd15-f324effa425c?step=date" target="_blank" rel="noopener">TheFork →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo" style="justify-content:center;">
+    <img src="assets/logo-transparent.png" alt="La Tófona" class="logo-img">
+    <span class="logo-text">La Tófona <span>Arroz y Brasa</span></span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#hero" data-i18n="nav.home">Inicio</a></li>
+    <li><a href="#carta" data-i18n="nav.menu">Carta</a></li>
+    <li><a href="#contacto" data-i18n="nav.book">Reservas</a></li>
+  </ul>
+  <div class="social-icons">
+    <a href="tel:+34960032831" aria-label="Teléfono">☎</a>
+    <a href="https://widget.thefork.com/es/72287b06-4e41-4fdc-bd15-f324effa425c?step=date" target="_blank" rel="noopener" aria-label="Reservas TheFork">✦</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Restaurante+La+T%C3%B3fona+Carrer+del+Comte+d%27Altea+9+Valencia" target="_blank" rel="noopener" aria-label="Mapa">⌖</a>
+  </div>
+  <p class="copy">© <span id="year"></span> <span data-i18n="footer.copy">Restaurante La Tófona — Arroz y Brasa · València.</span></p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    burger.classList.toggle('open');
+    navLinks.classList.toggle('open');
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      burger.classList.remove('open');
+      navLinks.classList.remove('open');
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        if (entry.target.classList.contains('stagger')) {
+          entry.target.querySelectorAll('*').forEach((el, i) => {
+            el.style.transitionDelay = (i * 100) + 'ms';
+          });
+        }
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Parallax embers
+  const embers = document.querySelectorAll('.ember');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    embers.forEach((e, i) => {
+      const speed = (i + 1) * 0.15;
+      const rotation = i * 30 - 30;
+      e.style.transform = `translateY(${y * speed}px) rotate(${rotation + y * 0.05}deg)`;
+    });
+  }, { passive: true });
+
+  // Parallax desc image
+  const parallaxEl = document.querySelector('[data-parallax]');
+  if (parallaxEl) {
+    window.addEventListener('scroll', () => {
+      const rect = parallaxEl.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        const offset = (rect.top - window.innerHeight / 2) * 0.08;
+        parallaxEl.style.backgroundPosition = `center ${50 + offset}%`;
+      }
+    }, { passive: true });
+  }
+
+  // Highlight current day
+  const hoy = new Date().getDay();
+  const liHoy = document.querySelector(`[data-dia="${hoy}"]`);
+  if (liHoy) liHoy.classList.add('hoy');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ============ ESTADO ABIERTO / CERRADO ============
+  // Horario real:
+  // Lun cerrado · Mar/Mié 13:30-15:30 · Jue/Vie/Sáb 13:30-15:30 y 20:30-23:00 · Dom cerrado
+  // 13:30=810, 15:30=930, 20:30=1230, 23:00=1380
+  const schedule = {
+    0: [],                              // Domingo cerrado
+    1: [],                              // Lunes cerrado
+    2: [[810, 930]],                    // Martes
+    3: [[810, 930]],                    // Miércoles
+    4: [[810, 930], [1230, 1380]],      // Jueves
+    5: [[810, 930], [1230, 1380]],      // Viernes
+    6: [[810, 930], [1230, 1380]]       // Sábado
+  };
+
+  function fmtMin(m) {
+    const h = Math.floor(m / 60), mm = m % 60;
+    return h.toString().padStart(2,'0') + ':' + mm.toString().padStart(2,'0');
+  }
+
+  function getStatus() {
+    const now = new Date();
+    const day = now.getDay();
+    const min = now.getHours() * 60 + now.getMinutes();
+    const slots = schedule[day] || [];
+    for (const [s, e] of slots) {
+      if (min >= s && min < e) return { open: true, until: e };
+    }
+    for (const [s] of slots) {
+      if (min < s) return { open: false, nextDay: day, nextTime: s, sameDay: true };
+    }
+    for (let i = 1; i <= 7; i++) {
+      const d = (day + i) % 7;
+      if (schedule[d].length) {
+        return { open: false, nextDay: d, nextTime: schedule[d][0][0], sameDay: false };
+      }
+    }
+    return { open: false };
+  }
+
+  // ============ DICCIONARIO i18n ============
+  const i18n = {
+    es: {
+      'nav.home': 'Inicio', 'nav.hours': 'Horarios', 'nav.menu': 'Carta', 'nav.book': 'Reservas',
+      'hero.eyebrow': 'Restaurante · L\'Eixample · València',
+      'hero.sub': 'Arroz <span class="sep">·</span> y <span class="sep">·</span> Brasa',
+      'hero.tagline': 'Arroces de autor y brasa de carbón en pleno Eixample valenciano. Producto, fuego y tiempo — eso es todo lo que hace falta.',
+      'hero.cta1': 'Reservar mesa', 'hero.cta2': 'Ver la carta',
+      'status.open': 'Abierto ahora', 'status.openUntil': 'Abierto hasta las {t}',
+      'status.closed': 'Cerrado', 'status.opensAt': 'Abre hoy a las {t}', 'status.opensOn': 'Abre el {d} a las {t}',
+      'about.eyebrow': 'Sobre nosotros',
+      'about.title': 'Donde el <em>arroz</em> se encuentra con la <em>brasa</em>',
+      'about.p1': 'La Tófona nace en el corazón del Eixample con una idea sencilla: arroces trabajados con tiempo y producto a la brasa de carbón. Cocina valenciana honesta, sin atajos, con la mesa preparada para que cada comida sea un acontecimiento.',
+      'about.p2': 'Nuestra brasa marca el pulso de la cocina: chuletones madurados, pescados frescos y verduras de temporada pasan por el fuego para sacar lo mejor de cada producto. Y junto a ella, el arroz — caldos hechos cada mañana, grano cuidado y un socarrat que se busca con paciencia.',
+      'about.p3': 'Bienvenido a una mesa donde se come despacio, donde la sobremesa pesa tanto como el plato, y donde al irte ya estás pensando en volver.',
+      'stats.rating': 'Valoración media · TheFork',
+      'stats.avg': 'Precio medio · persona',
+      'stats.private': 'Salas privadas · grupos',
+      'hours.eyebrow': 'Encuéntranos', 'hours.title': 'Ubicación y <em>horarios</em>',
+      'hours.where': 'Dónde estamos', 'hours.schedule': 'Horario', 'hours.directions': 'Cómo llegar →',
+      'day.mon': 'Lunes', 'day.tue': 'Martes', 'day.wed': 'Miércoles', 'day.thu': 'Jueves',
+      'day.fri': 'Viernes', 'day.sat': 'Sábado', 'day.sun': 'Domingo', 'day.closed': 'Cerrado',
+      'gal.eyebrow': 'Galería', 'gal.title': 'La <em>cocina</em>',
+      'gal.label1': 'Arroz de la casa', 'gal.label2': 'Crema de queso con huevas', 'gal.label3': 'Marisco a la brasa',
+      'gal.label4': 'Zamburiñas con yema trufada', 'gal.label5': 'Chuletón a la brasa',
+      'gal.label6': 'Brasa de la casa', 'gal.label7': 'Carne madurada',
+      'menu.eyebrow': 'Para disfrutar', 'menu.title': 'Nuestra <em>carta</em>',
+      'menu.note': 'Carta orientativa. Los precios y los platos pueden variar según temporada y mercado.',
+      'cat.start.title': 'Para <span>empezar</span>',
+      'cat.start.sub': 'Entrantes para compartir, brasa y mar',
+      'cat.rice.title': 'Nuestros <span>arroces</span>',
+      'cat.rice.sub': 'Mínimo 2 personas · elaborados al momento',
+      'cat.grill.title': 'A la <span>brasa</span>',
+      'cat.grill.sub': 'Carbón, fuego lento y carne madurada',
+      'cat.end.title': 'Para <span>terminar</span>',
+      'cat.end.sub': 'Postres caseros',
+      'book.eyebrow': 'Reservas', 'book.title': 'Te guardamos <em>la mesa</em>',
+      'book.text': 'Reserva online en pocos clics o llámanos al restaurante. Para grupos de 9 o más personas, contáctanos directamente por teléfono.',
+      'book.callNow': 'Llama ahora', 'book.address': 'Dirección', 'book.phone': 'Teléfono',
+      'book.reserve': 'Reservas online', 'book.online': 'Reservar online →',
+      'footer.copy': 'Restaurante La Tófona — Arroz y Brasa · València.'
+    },
+    en: {
+      'nav.home': 'Home', 'nav.hours': 'Hours', 'nav.menu': 'Menu', 'nav.book': 'Book',
+      'hero.eyebrow': 'Restaurant · L\'Eixample · València',
+      'hero.sub': 'Rice <span class="sep">·</span> &amp; <span class="sep">·</span> Grill',
+      'hero.tagline': 'Signature rice dishes and charcoal grill in the heart of València\'s Eixample. Product, fire and time — that\'s all it takes.',
+      'hero.cta1': 'Book a table', 'hero.cta2': 'View menu',
+      'status.open': 'Open now', 'status.openUntil': 'Open until {t}',
+      'status.closed': 'Closed', 'status.opensAt': 'Opens today at {t}', 'status.opensOn': 'Opens {d} at {t}',
+      'about.eyebrow': 'About us',
+      'about.title': 'Where <em>rice</em> meets the <em>grill</em>',
+      'about.p1': 'La Tófona was born in the heart of Eixample with a simple idea: rice dishes worked with time and product over a charcoal grill. Honest Valencian cooking, no shortcuts, with the table set for every meal to be an occasion.',
+      'about.p2': 'The grill sets the rhythm of our kitchen: aged ribeyes, fresh fish and seasonal vegetables all touch fire to bring out the best in every product. And right alongside it, the rice — broths made each morning, carefully selected grain and a socarrat we look for with patience.',
+      'about.p3': 'Welcome to a table where you eat slowly, where conversation lingers, and where — as you leave — you\'re already thinking about coming back.',
+      'stats.rating': 'Average rating · TheFork',
+      'stats.avg': 'Average price · per person',
+      'stats.private': 'Private rooms · groups',
+      'hours.eyebrow': 'Find us', 'hours.title': 'Location &amp; <em>hours</em>',
+      'hours.where': 'Where we are', 'hours.schedule': 'Opening hours', 'hours.directions': 'Get directions →',
+      'day.mon': 'Monday', 'day.tue': 'Tuesday', 'day.wed': 'Wednesday', 'day.thu': 'Thursday',
+      'day.fri': 'Friday', 'day.sat': 'Saturday', 'day.sun': 'Sunday', 'day.closed': 'Closed',
+      'gal.eyebrow': 'Gallery', 'gal.title': 'The <em>kitchen</em>',
+      'gal.label1': 'House rice', 'gal.label2': 'Cheese cream with fish roe', 'gal.label3': 'Grilled seafood',
+      'gal.label4': 'Scallops with truffled yolk', 'gal.label5': 'Grilled ribeye',
+      'gal.label6': 'From our grill', 'gal.label7': 'Aged beef',
+      'menu.eyebrow': 'To enjoy', 'menu.title': 'Our <em>menu</em>',
+      'menu.note': 'Menu is indicative. Prices and dishes may vary with season and market.',
+      'cat.start.title': 'To <span>start</span>',
+      'cat.start.sub': 'Starters to share, grill and sea',
+      'cat.rice.title': 'Our <span>rice dishes</span>',
+      'cat.rice.sub': 'Minimum 2 people · prepared to order',
+      'cat.grill.title': 'From the <span>grill</span>',
+      'cat.grill.sub': 'Charcoal, slow fire and aged meat',
+      'cat.end.title': 'To <span>finish</span>',
+      'cat.end.sub': 'Homemade desserts',
+      'book.eyebrow': 'Reservations', 'book.title': "We'll save <em>your table</em>",
+      'book.text': 'Book online in a few clicks or give us a call. For groups of 9 or more, please contact us directly by phone.',
+      'book.callNow': 'Call now', 'book.address': 'Address', 'book.phone': 'Phone',
+      'book.reserve': 'Online bookings', 'book.online': 'Book online →',
+      'footer.copy': 'Restaurante La Tófona — Arroz y Brasa · València.'
+    }
+  };
+
+  const dishes = {
+    zamburinas: {
+      es: ['Zamburiñas con yema trufada y bacon de bellota', '4 unidades · uno de los entrantes señalados de la casa'],
+      en: ['Scallops with truffled yolk and acorn-fed bacon', '4 pieces · one of the signature starters']
+    },
+    'calamar-playa': {
+      es: ['Calamar de playa', 'Entero, a la plancha, con ajo, perejil y aceite de oliva virgen extra'],
+      en: ['Beach squid', 'Whole, grilled, with garlic, parsley and extra-virgin olive oil']
+    },
+    cocochas: {
+      es: ['Cocochas de bacalao a la andaluza', 'Cocochas rebozadas en su punto, ligeras y melosas'],
+      en: ['Andalusian-style cod cheeks', 'Lightly battered, tender and gelatinous']
+    },
+    'gambas-huevo': {
+      es: ['Huevos rotos con gambas', 'Gambas, huevo de corral y aceite de la casa'],
+      en: ['Broken eggs with prawns', 'Prawns, free-range egg and house oil']
+    },
+    croquetas: {
+      es: ['Croquetas de la casa', 'Cremosas, recién fritas, con su toque de alioli suave'],
+      en: ['House croquettes', 'Creamy, freshly fried, with a touch of mild aioli']
+    },
+    pulpo: {
+      es: ['Pulpo a la brasa', 'Sobre crema templada de calabaza y aceite de pimentón'],
+      en: ['Grilled octopus', 'On a warm pumpkin cream with paprika oil']
+    },
+    carpaccio: {
+      es: ['Carpaccio con flores', 'Finísimas láminas, vinagreta de la casa y flores de temporada'],
+      en: ['Carpaccio with flowers', 'Thin slices, house vinaigrette and seasonal flowers']
+    },
+    'tartar-platano': {
+      es: ['Tartar de gamba sobre plátano frito', 'Crujiente, dulce y yodado en un bocado'],
+      en: ['Prawn tartare on fried plantain', 'Crunchy, sweet and briny in one bite']
+    },
+    'arroz-marisco': {
+      es: ['Arroz seco de marisco', 'Gambas, calamar y sepia con caldo intenso de pescado'],
+      en: ['Dry seafood rice', 'Prawns, squid and cuttlefish with intense fish broth']
+    },
+    'arroz-caldoso': {
+      es: ['Arroz caldoso de marisco', 'Caldo concentrado, gambas y alioli suave'],
+      en: ['Soupy seafood rice', 'Concentrated broth, prawns and mild aioli']
+    },
+    'arroz-tofona': {
+      es: ['Arroz de la Tófona', 'Nuestro arroz de autor, con su toque de trufa'],
+      en: ['La Tófona rice', 'Our signature rice with a touch of truffle']
+    },
+    'arroz-sepia': {
+      es: ['Arroz de sepia y boquerones', 'Sepia fresca, boquerones y socarrat'],
+      en: ['Cuttlefish and anchovy rice', 'Fresh cuttlefish, anchovies and socarrat']
+    },
+    chuleton: {
+      es: ['Chuletón a la brasa', 'Carne madurada, sal en escamas y patatas fritas caseras'],
+      en: ['Grilled ribeye', 'Aged beef, flake salt and house-made fries']
+    },
+    entrecot: {
+      es: ['Entrecot con pimientos asados', 'Punto justo, pimientos rojos y patatas a lo pobre'],
+      en: ['Sirloin with roasted peppers', 'Just-right doneness, red peppers and rustic potatoes']
+    },
+    milhojas: {
+      es: ['Milhojas con helado de vainilla', 'Hojaldre crujiente, crema y helado artesanal'],
+      en: ['Millefeuille with vanilla ice cream', 'Crisp puff pastry, cream and artisan ice cream']
+    },
+    'postre-casa': {
+      es: ['Postre del día', 'Pregúntale a tu camarero por la propuesta de la casa'],
+      en: ['Dessert of the day', 'Ask your waiter for today\'s house proposal']
+    }
+  };
+
+  function updateStatus(lang) {
+    const indicator = document.getElementById('statusIndicator');
+    if (!indicator) return;
+    const txt = indicator.querySelector('.status-text');
+    const status = getStatus();
+    const t = i18n[lang];
+    indicator.classList.remove('status-open', 'status-closed');
+    if (status.open) {
+      indicator.classList.add('status-open');
+      txt.textContent = t['status.openUntil'].replace('{t}', fmtMin(status.until));
+    } else {
+      indicator.classList.add('status-closed');
+      if (status.nextTime !== undefined) {
+        if (status.sameDay) {
+          txt.textContent = t['status.opensAt'].replace('{t}', fmtMin(status.nextTime));
+        } else {
+          const dayKeys = ['day.sun','day.mon','day.tue','day.wed','day.thu','day.fri','day.sat'];
+          txt.textContent = t['status.opensOn']
+            .replace('{d}', t[dayKeys[status.nextDay]].toLowerCase())
+            .replace('{t}', fmtMin(status.nextTime));
+        }
+      } else {
+        txt.textContent = t['status.closed'];
+      }
+    }
+  }
+
+  function applyLang(lang) {
+    const dict = i18n[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const v = dict[el.dataset.i18n];
+      if (v) el.textContent = v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+      const v = dict[el.dataset.i18nHtml];
+      if (v) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(el => {
+      const v = dict[el.dataset.i18nLabel];
+      if (v) el.setAttribute('data-label', v);
+    });
+    document.querySelectorAll('[data-dish]').forEach(el => {
+      const d = dishes[el.dataset.dish];
+      if (!d) return;
+      const [nombre, desc] = d[lang];
+      const n = el.querySelector('.plato-nombre');
+      const ds = el.querySelector('.plato-desc');
+      if (n) n.textContent = nombre;
+      if (ds) ds.textContent = desc;
+    });
+    updateStatus(lang);
+    document.querySelectorAll('.lang-opt').forEach(o => {
+      o.classList.toggle('active', o.dataset.lang === lang);
+    });
+    try { localStorage.setItem('tofona-lang', lang); } catch (e) {}
+  }
+
+  const savedLang = (() => { try { return localStorage.getItem('tofona-lang'); } catch (e) { return null; } })();
+  const initLang = savedLang || (navigator.language && navigator.language.startsWith('en') ? 'en' : 'es');
+  applyLang(initLang);
+  setInterval(() => updateStatus(document.documentElement.lang || 'es'), 60000);
+
+  document.getElementById('langSwitch').addEventListener('click', () => {
+    const cur = document.documentElement.lang || 'es';
+    applyLang(cur === 'es' ? 'en' : 'es');
+  });
+</script>
+
+</body>
+</html>
